@@ -166,7 +166,13 @@ async function createPeer() {
     }
 
     pc.ontrack = e => {
-        document.getElementById("remote").srcObject = e.streams[0];
+        console.log("Track received:", e.track.kind);
+        const remoteVideo = document.getElementById("remote");
+        remoteVideo.srcObject = e.streams[0];
+        remoteVideo.onloadedmetadata = () => {
+             console.log("Remote metadata loaded. Trying to play...");
+             remoteVideo.play().catch(e => console.error("Error playing video:", e));
+        };
     };
 
     pc.onicecandidate = e => {
